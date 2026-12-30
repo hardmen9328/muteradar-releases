@@ -1,4 +1,4 @@
-# Чеклист публікації релізу QuietGuard
+# Чеклист публікації релізу MuteRadar
 
 Для Сергія. Код лишається приватним, публічно виходять тільки APK, маніфест і сайт.
 Плейсхолдер `hardmen9328` всюди замінити на свій логін GitHub.
@@ -10,8 +10,8 @@
 - [ ] Згенерувати **окремий** Ed25519-ключ тільки для підпису маніфесту `update.json` (не ключ APK!):
 
 ```sh
-openssl genpkey -algorithm ed25519 -out quietguard-manifest-private.pem
-openssl pkey -in quietguard-manifest-private.pem -pubout -out quietguard-manifest-public.pem
+openssl genpkey -algorithm ed25519 -out muteradar-manifest-private.pem
+openssl pkey -in muteradar-manifest-private.pem -pubout -out muteradar-manifest-public.pem
 ```
 
 - [ ] Приватний ключ маніфесту: зашифрований бекап у двох місцях, пароль окремо в менеджері паролів. У git його НЕ класти — ні в приватний, ні в публічний репозиторій.
@@ -19,10 +19,10 @@ openssl pkey -in quietguard-manifest-private.pem -pubout -out quietguard-manifes
 
 ## 1. Створити публічний репозиторій
 
-- [ ] GitHub → New repository → назва `quietguard-releases`, **Public**, без README (пакет уже містить свій).
+- [ ] GitHub → New repository → назва `muteradar-releases`, **Public**, без README (пакет уже містить свій).
 - [ ] Завантажити вміст пакета в корінь репозиторію (index.html, privacy.html, 404.html, assets/, update.json, update.schema.json, docs/, README.md), замінивши `hardmen9328` на свій логін.
 - [ ] Settings → Pages → Source: Deploy from a branch → гілка `main`, папка `/ (root)` → Save.
-- [ ] Дочекатися публікації й відкрити https://hardmen9328.github.io/quietguard-releases/ у приватному вікні браузера (без логіна): сайт має відкриватися анонімно.
+- [ ] Дочекатися публікації й відкрити https://hardmen9328.github.io/muteradar-releases/ у приватному вікні браузера (без логіна): сайт має відкриватися анонімно.
 - [ ] Перевірити privacy.html і що кнопка завантаження веде на Releases.
 
 ## 2. Підготувати APK
@@ -33,15 +33,15 @@ openssl pkey -in quietguard-manifest-private.pem -pubout -out quietguard-manifes
 - [ ] Порахувати SHA-256 і розмір:
 
 ```sh
-sha256sum QuietGuard-X.Y.Z.apk
-stat -c%s QuietGuard-X.Y.Z.apk
+sha256sum MuteRadar-X.Y.Z.apk
+stat -c%s MuteRadar-X.Y.Z.apk
 ```
 
 ## 3. Опублікувати реліз на GitHub
 
-- [ ] Releases → Draft a new release → тег `vX.Y.Z` (наприклад `v0.4.5`), назва `QuietGuard X.Y.Z`.
+- [ ] Releases → Draft a new release → тег `vX.Y.Z` (наприклад `v0.4.5`), назва `MuteRadar X.Y.Z`.
 - [ ] Опис релізу трьома мовами коротко + SHA-256 APK у тексті.
-- [ ] Прикріпити файл `QuietGuard-X.Y.Z.apk` саме з такою назвою (вона вказана в `apk_url` маніфесту).
+- [ ] Прикріпити файл `MuteRadar-X.Y.Z.apk` саме з такою назвою (вона вказана в `apk_url` маніфесту).
 - [ ] Publish release.
 - [ ] Перевірити анонімне завантаження: у приватному вікні відкрити посилання на APK — має качатися без логіна.
 
@@ -58,7 +58,7 @@ d.pop('signature', None)
 open('update.canonical.json','wb').write(
     json.dumps(d, sort_keys=True, separators=(',',':'), ensure_ascii=False).encode())
 PY
-openssl pkeyutl -sign -inkey quietguard-manifest-private.pem -rawin \
+openssl pkeyutl -sign -inkey muteradar-manifest-private.pem -rawin \
   -in update.canonical.json -out update.sig
 base64 -w0 update.sig
 ```
@@ -67,12 +67,12 @@ base64 -w0 update.sig
 - [ ] Перевірити підпис публічним ключем перед комітом:
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey quietguard-manifest-public.pem -rawin \
+openssl pkeyutl -verify -pubin -inkey muteradar-manifest-public.pem -rawin \
   -in update.canonical.json -sigfile update.sig
 ```
 
 - [ ] Закомітити оновлений `update.json` у `main`. Pages підхопить його автоматично.
-- [ ] Перевірити анонімно: https://hardmen9328.github.io/quietguard-releases/update.json відкривається без логіна і містить нові дані (може бути затримка кешу Pages у кілька хвилин).
+- [ ] Перевірити анонімно: https://hardmen9328.github.io/muteradar-releases/update.json відкривається без логіна і містить нові дані (може бути затримка кешу Pages у кілька хвилин).
 
 ## 5. Фінальна перевірка
 
