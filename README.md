@@ -1,13 +1,13 @@
-# QuietGuard — releases & website
+# MuteRadar — releases & website
 
-Публічний репозиторій релізів і сайту **QuietGuard** — локального DNS-фільтра для Android («Тиша під контролем»).
+Публічний репозиторій релізів і сайту **MuteRadar** — локального DNS-фільтра для Android («Тиша під контролем»).
 
 > Код застосунку лишається в приватному репозиторії. Тут публікуються тільки готовий підписаний APK, маніфест оновлень і сайт.
 
-- 🌐 Сайт: https://hardmen9328.github.io/quietguard-releases/
-- ⬇️ Завантаження: https://github.com/hardmen9328/quietguard-releases/releases/latest
-- 🔒 Приватність: https://hardmen9328.github.io/quietguard-releases/privacy.html
-- 🔄 Маніфест оновлень: https://hardmen9328.github.io/quietguard-releases/update.json
+- 🌐 Сайт: https://hardmen9328.github.io/muteradar-releases/
+- ⬇️ Завантаження: https://github.com/hardmen9328/muteradar-releases/releases/latest
+- 🔒 Приватність: https://hardmen9328.github.io/muteradar-releases/privacy.html
+- 🔄 Маніфест оновлень: https://hardmen9328.github.io/muteradar-releases/update.json
 
 ## Структура репозиторію
 
