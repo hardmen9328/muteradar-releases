@@ -4,111 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuteRadar — тиша під контролем</title>
-<meta name="description" content="MuteRadar: локальний DNS-фільтр для Android. Блокує рекламу й трекери в усіх застосунках, без аналітики й продажу даних.">
+<meta name="description" content="MuteRadar блокує більшість реклами й трекерів у застосунках Android. Локально на телефоні, без аналітики й акаунта.">
+<link rel="canonical" href="https://hardmen9328.github.io/muteradar-releases/">
+<meta name="theme-color" content="#050b16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MuteRadar — тиша під контролем">
+<meta property="og:description" content="Блокує більшість реклами й трекерів у застосунках Android. Локально на телефоні, без аналітики й акаунта.">
+<meta property="og:url" content="https://hardmen9328.github.io/muteradar-releases/">
+<meta property="og:image" content="https://hardmen9328.github.io/muteradar-releases/assets/radar-concept.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#07111f;--panel:#0b1b30;--text:#e6f2f2;--muted:#9fb8c8;--teal:#2dd4bf;--amber:#f59e0b;--line:#1c3550}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#10304d,var(--bg));color:var(--text);line-height:1.6}
-main{max-width:920px;margin:0 auto;padding:24px 20px 64px}
-header{text-align:center;padding:48px 0 24px}
-.orb{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#99f6e4,#0ea5a4 45%,#083344 78%);box-shadow:0 0 60px #0ea5a488,0 0 0 18px #2dd4bf14,0 0 0 42px #2dd4bf0d;display:flex;align-items:center;justify-content:center;font-size:56px}
-h1{font-size:44px;margin:28px 0 4px;letter-spacing:.5px}
-.slogan{color:var(--teal);letter-spacing:4px;font-weight:700;margin:0 0 18px}
-.lead{color:var(--muted);max-width:640px;margin:0 auto}
-.btn{display:inline-block;margin:26px 8px 0;padding:14px 28px;border-radius:999px;background:var(--teal);color:#04202b;font-weight:800;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0}
-h2{margin-top:0;color:#c8f7ef}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0a1829}
-.big{font-size:34px;font-weight:800;color:var(--teal)}
-.muted{color:var(--muted)} .amber{color:var(--amber)}
-img.concept{width:100%;max-width:520px;display:block;margin:12px auto;border-radius:18px}
-footer{text-align:center;color:var(--muted);padding:24px}
-a{color:var(--teal)} code{background:#0a1829;padding:2px 6px;border-radius:6px}
-.lang{font-size:14px;color:var(--muted)}
+:root{
+  --bg:#050b16; --ink:#f2f7fb; --muted:#b3c6d6; --faint:#93aabe;
+  --amber:#f5a623; --amber-soft:#ffc65c; --teal:#2dd4bf;
+  --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1100px 640px at 78% -10%, rgba(45,212,191,.14), transparent 62%),
+    radial-gradient(820px 540px at 6% 108%, rgba(245,166,35,.09), transparent 60%),
+    var(--bg);
+  color:var(--ink);line-height:1.6;font-size:17px;min-height:100vh;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,#cfe6ff 50%,transparent 51%),
+    radial-gradient(1px 1px at 78% 9%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 42%,#ffe3ae 50%,transparent 51%),
+    radial-gradient(1px 1px at 62% 30%,#cfe6ff 50%,transparent 51%),
+    radial-gradient(1px 1px at 90% 46%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 64%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 46% 74%,#cfe6ff 50%,transparent 51%),
+    radial-gradient(1px 1px at 24% 88%,#ffe3ae 50%,transparent 51%),
+    radial-gradient(1px 1px at 84% 82%,#fff 50%,transparent 51%);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:26px 0 8px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px}
+.langs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(255,255,255,.03)}
+.langs button{
+  font:inherit;font-size:.85rem;font-weight:700;color:var(--muted);background:none;border:none;
+  padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px;transition:color .2s,background .2s;
+}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-pressed="true"]{background:rgba(245,166,35,.16);color:var(--amber-soft)}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:64px 0 30px}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:999px;
+  padding:7px 16px 7px 19px;background:rgba(45,212,191,.06);
+}
+h1{font-size:clamp(3.4rem,8.5vw,6.2rem);font-weight:800;letter-spacing:-.028em;line-height:1.0;margin:28px 0 10px}
+h1 .amber{background:linear-gradient(120deg,var(--amber-soft),var(--amber) 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{font-size:clamp(1.15rem,2.8vw,1.5rem);font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.lead{max-width:520px;margin-top:22px;font-size:1.16rem;color:var(--muted)}
+.lead strong{color:var(--ink);font-weight:650}
+.cta{margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;font-size:1.08rem;
+  color:#1a1205;background:linear-gradient(160deg,var(--amber-soft),var(--amber));
+  padding:17px 42px;border-radius:999px;min-height:56px;
+  box-shadow:0 12px 36px rgba(245,166,35,.32);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(245,166,35,.44)}
+.btn svg{width:20px;height:20px}
+.btn-soon{cursor:default;color:var(--amber-soft);background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.45);box-shadow:none}
+.btn-soon:hover{transform:none;box-shadow:none}
+.req{margin-top:8px;font-size:.85rem;color:var(--faint)}
+.cta-note{margin-top:16px;font-size:.92rem;color:var(--faint)}
+.visual{position:relative;justify-self:center;width:min(360px,82vw)}
+.visual::before,.visual::after{
+  content:"";position:absolute;left:50%;top:46%;border-radius:50%;
+  border:1px solid rgba(45,212,191,.3);transform:translate(-50%,-50%);
+  animation:pulse 4.8s ease-out infinite;pointer-events:none;width:96%;aspect-ratio:1;
+}
+.visual::after{animation-delay:2.4s}
+@keyframes pulse{0%{transform:translate(-50%,-50%) scale(.6);opacity:.8}100%{transform:translate(-50%,-50%) scale(1.32);opacity:0}}
+.visual img{
+  width:100%;height:auto;display:block;border-radius:34px;border:1px solid var(--line);
+  box-shadow:0 36px 90px rgba(0,0,0,.55),0 0 90px rgba(45,212,191,.12);
+}
+section{padding:74px 0 6px}
+.sec-head{max-width:640px;margin:0 auto;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.14}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.06rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;
+  transition:transform .3s ease,border-color .3s ease,background .3s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(245,166,35,.38);background:rgba(255,255,255,.055)}
+.card .mark{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.32);color:var(--amber-soft);margin-bottom:20px;
+}
+.card .mark svg{width:23px;height:23px}
+.card h3{font-size:1.16rem;font-weight:750;margin-bottom:9px}
+.card p{color:var(--muted);font-size:1rem}
+.profiles .card{text-align:left}
+.profile-level{display:flex;gap:6px;margin-bottom:20px}
+.profile-level span{height:6px;flex:1;border-radius:99px;background:rgba(255,255,255,.12)}
+.profile-level span.on{background:linear-gradient(90deg,var(--teal),var(--amber))}
+.privacy-line{
+  max-width:760px;margin:0 auto;text-align:center;font-size:clamp(1.25rem,3vw,1.6rem);
+  font-weight:650;line-height:1.45;letter-spacing:-.01em;
+}
+.privacy-line .amber{color:var(--amber-soft)}
+.final{text-align:center;padding:96px 0 30px}
+.final h2{font-size:clamp(2.1rem,5.4vw,3.2rem);font-weight:800;letter-spacing:-.022em;line-height:1.1}
+.final p{color:var(--muted);margin:16px auto 0;max-width:480px}
+.final .cta{margin-top:36px}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:34px 0 48px;text-align:center;color:var(--faint);font-size:.95rem}
+footer nav{margin-bottom:14px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+footer a:hover{color:var(--amber-soft)}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:46px;padding-top:44px;text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .visual{width:min(300px,76vw)}
+  .cards{grid-template-columns:1fr;margin-top:38px}
+  section{padding-top:60px}
+  .btn{width:100%;max-width:360px;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.visual::before,.visual::after{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card{transition:none}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="orb" aria-hidden="true">🛡️</div>
-  <h1>MuteRadar</h1>
-  <p class="slogan">ТИША ПІД КОНТРОЛЕМ</p>
-  <p class="lead">Локальний DNS-фільтр для Android: блокує рекламні й трекерні домени в усіх застосунках телефона. Без аналітики, без продажу даних, без реклами в самому застосунку.</p>
-  <a class="btn" href="https://github.com/hardmen9328/muteradar-releases/releases/latest">Завантажити APK</a>
-  <a class="btn ghost" href="privacy.html">Приватність</a>
-  <p class="muted">Поточна версія: 0.4.5 · Android 8.0+ (API 26+)</p>
-</header>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MuteRadar"><img src="assets/favicon.svg" alt="" width="34" height="34">MuteRadar</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+    </div>
+  </header>
 
-<section>
-  <h2>Що це</h2>
-  <p>MuteRadar працює як локальний VPN: весь DNS-трафік телефона проходить через фільтр на самому пристрої. Запити до рекламних і трекерних доменів блокуються, решта йде через зашифрований DNS-over-HTTPS до Cloudflare. Трафік не йде на чужі сервери VPN — фільтрація відбувається у вас у руках.</p>
-  <img class="concept" src="assets/radar-concept.png" alt="Дизайн «Радар тиші»: сяюча куля-щит і кільця радара">
-  <p class="muted" style="text-align:center">Дизайн «Радар тиші»: куля-щит — кнопка захисту, бурштинові крапки — зупинені трекери.</p>
-</section>
+  <main>
+    <div class="hero">
+      <div>
+        <span class="eyebrow rise" data-i18n="eyebrow">Для Android</span>
+        <h1 class="rise d1">Mute<span class="amber">Radar</span></h1>
+        <p class="slogan rise d2" data-i18n="slogan">Тиша під контролем</p>
+        <p class="lead rise d2" data-i18n-html="lead">Блокує <strong>більшість реклами й трекерів у застосунках</strong> — прямо на вашому телефоні, без зайвого шуму.</p>
+        <div class="cta rise d3">
+          <!-- Після публікації першого релізу: замінити span.btn-soon на посилання class="btn" на releases/latest, а текст soon на «Завантажити/Download/Pobierz» -->
+          <span class="btn btn-soon" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+            <span data-i18n="soon">Скоро</span>
+          </span>
+          <p class="cta-note" data-i18n="ctaNote">Перша версія готується · без акаунта</p>
+          <p class="req" data-i18n="req">Android 8.0+ · версія 0.4.5</p>
+        </div>
+      </div>
+      <figure class="visual rise d4">
+        <img src="assets/radar-concept.png" width="900" height="1800" fetchpriority="high" data-i18n-alt="imgAlt" alt="MuteRadar на екрані телефона: сяюча куля-щит і кільця радара">
+      </figure>
+    </div>
 
-<section>
-  <h2>Як працює</h2>
-  <div class="grid">
-    <div class="card"><strong>1. Локальний фільтр</strong><p class="muted">Списки доменів на пристрої, перевірка кожного DNS-запиту, кеш відповідей.</p></div>
-    <div class="card"><strong>2. Шифрований DNS</strong><p class="muted">Дозволені запити — тільки через DNS-over-HTTPS, без зайвих ідентифікаторів пристрою.</p></div>
-    <div class="card"><strong>3. Чесні попередження</strong><p class="muted">Якщо Private DNS обходить фільтр або ввімкнено несумісний lockdown, застосунок каже про це прямо.</p></div>
-    <div class="card"><strong>4. Швидке відновлення</strong><p class="muted">Після зміни Wi-Fi ↔ мобільні дані захист оживає за секунди, а не зависає.</p></div>
-  </div>
-</section>
+    <section aria-labelledby="why-h">
+      <div class="sec-head reveal">
+        <h2 id="why-h" data-i18n="whyH">Спокійний телефон. І все.</h2>
+        <p data-i18n="whyP">Жодних налаштувань на пів дня: увімкнули — і більшість реклами й трекерів блокується в іграх, застосунках і на сайтах.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3 data-i18n="b1H">Працює на телефоні</h3>
+          <p data-i18n="b1P">Фільтрація відбувається локально, на самому пристрої. Ваш трафік не мандрує чужими серверами.</p>
+        </article>
+        <article class="card reveal">
+          <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6V11c0 4.6-3 8-7 9.6C8 19 5 15.6 5 11V5.6z"/><path d="M9.2 11.6l2 2 3.6-3.8"/></svg></div>
+          <h3 data-i18n="b2H">Без стеження</h3>
+          <p data-i18n="b2P">У MuteRadar немає аналітики й трекерів, а дані не продаються. Журнали лишаються на телефоні.</p>
+        </article>
+        <article class="card reveal">
+          <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></div>
+          <h3 data-i18n="b3H">Ви керуєте</h3>
+          <p data-i18n="b3P">Свої правила й винятки, журнал блокувань і статистика — усе під рукою, нічого зайвого.</p>
+        </article>
+      </div>
+    </section>
 
-<section>
-  <h2>Профілі блокування</h2>
-  <div class="grid">
-    <div class="card"><strong>Стандартний</strong><p class="muted">Базовий список найвідоміших рекламних і трекерних доменів. Найменше ризику щось зламати.</p></div>
-    <div class="card"><strong>Розширений</strong><p class="muted">Стандартний + додаткові трекери + великий каталог HaGeZi (понад 92 тисячі доменів).</p></div>
-    <div class="card"><strong>Агресивний</strong><p class="muted">Максимум: consent-баннери, A/B-тести, affiliate-редиректи, чати підтримки. <span class="amber">Може ламати сайти — вмикається свідомо.</span></p></div>
-  </div>
-</section>
+    <section class="profiles" aria-labelledby="profiles-h">
+      <div class="sec-head reveal">
+        <h2 id="profiles-h" data-i18n="profH">Три рівні тиші</h2>
+        <p data-i18n="profP">Оберіть, наскільки суворо фільтрувати. Змінити можна будь-коли.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="profile-level" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+          <h3 data-i18n="p1H">Стандартний</h3>
+          <p data-i18n="p1P">Найвідоміша реклама й трекери. Найменше ризику, що щось зламається.</p>
+        </article>
+        <article class="card reveal">
+          <div class="profile-level" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+          <h3 data-i18n="p2H">Розширений</h3>
+          <p data-i18n="p2P">Великий каталог понад 92 тисячі доменів. Баланс тиші й сумісності на щодень.</p>
+        </article>
+        <article class="card reveal">
+          <div class="profile-level" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+          <h3 data-i18n="p3H">Агресивний</h3>
+          <p data-i18n="p3P">Максимум: банери згоди, A/B-тести, чати підтримки. Може ламати деякі сайти — для тих, хто хоче повної тиші.</p>
+        </article>
+      </div>
+    </section>
 
-<section>
-  <h2>Результати тестів</h2>
-  <div class="grid">
-    <div class="card"><div class="big">97%</div><p class="muted">126 зі 130 доменів заблоковано, adblock.turtlecute.org, розширений профіль. Решта 4 — браузерні перевірки, недоступні DNS.</p></div>
-    <div class="card"><div class="big">A</div><p class="muted">51 із 60 трекерів заблоковано, Blockify Adblock Test.</p></div>
-    <div class="card"><div class="big">92–93%</div><p class="muted">Реклама, телеметрія виробників і ризикові хости у Super Adblock Test.</p></div>
-  </div>
-</section>
+    <section aria-label="Privacy">
+      <p class="privacy-line reveal" data-i18n-html="privacyLine">Ваші дані — ваші: <span class="amber">без аналітики й продажу даних</span>, журнали лишаються на телефоні.</p>
+    </section>
 
-<section>
-  <h2>Що блокує, а що ні</h2>
-  <p><strong>Блокує:</strong> рекламу й трекери в застосунках та іграх, аналітику, телеметрію виробника телефона, рекламні домени на сайтах.</p>
-  <p><strong>Не блокує:</strong> рекламу всередині застосунку YouTube і на платформах, де реклама йде з тих самих доменів, що й контент (Twitch, Facebook, Instagram, TikTok). Це обмеження самого DNS-рівня: заблокувати домен означало б заблокувати відео. Хто обіцяє інше для DNS-фільтра — обіцяє неможливе. Для YouTube без реклами існують Premium або браузер із блокувальником.</p>
-</section>
+    <div class="final reveal">
+      <h2 data-i18n="finalH">Готові до тиші?</h2>
+      <p data-i18n="finalP">Перша версія MuteRadar вже готується — блокуватиме більшість реклами й трекерів у ваших застосунках.</p>
+      <div class="cta">
+        <!-- Після публікації першого релізу: замінити span.btn-soon на посилання class="btn" на releases/latest, а текст soon на «Завантажити/Download/Pobierz» -->
+        <span class="btn btn-soon" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+          <span data-i18n="soon">Скоро</span>
+        </span>
+      </div>
+    </div>
+  </main>
 
-<section>
-  <h2>Завантаження і оновлення</h2>
-  <p>APK публікується у <a href="https://github.com/hardmen9328/muteradar-releases/releases">GitHub Releases</a>, підписаний ключем розробника, тому оновлення встановлюються поверх попередніх версій без видалення. Застосунок сам перевіряє підписаний маніфест оновлень і лише показує «є нова версія» — жодного тихого встановлення.</p>
-  <p class="muted">SHA-256 кожного APK вказано в маніфесті <code>update.json</code> і в описі релізу.</p>
-</section>
-
-<section>
-  <h2>Приватність</h2>
-  <p>Фільтрація локальна, журнали блокувань живуть тільки на пристрої, аналітики й трекерів у застосунку немає, дані не продаються. Деталі — у <a href="privacy.html">політиці приватності</a>.</p>
-</section>
-
-<section>
-  <h2>FAQ</h2>
-  <p><strong>Чому застосунок просить дозвіл VPN?</strong><br><span class="muted">Android дозволяє фільтрувати DNS усіх застосунків тільки через локальний VPN-інтерфейс. Ваш трафік при цьому не йде на сервер розробника.</span></p>
-  <p><strong>Чи сповільниться інтернет?</strong><br><span class="muted">Ні: заблоковані запити взагалі не йдуть у мережу, а дозволені кешуються на пристрої.</span></p>
-  <p><strong>Сайт зламався після ввімкнення агресивного профілю. Що робити?</strong><br><span class="muted">Поверніться на розширений профіль або додайте домен у винятки. Агресивний профіль свідомо ріже більше, ніж безпечно для всіх сайтів.</span></p>
-  <p><strong>Чому реклама на YouTube лишилася?</strong><br><span class="muted">Дивіться розділ «Що блокує, а що ні» вище — це межа DNS-рівня, а не помилка.</span></p>
-</section>
-
-<section class="lang">
-  <h2>English</h2>
-  <p>MuteRadar is a local DNS filter for Android. It blocks ad and tracker domains across all apps on your phone, with no analytics, no ads in the app, and no data selling. Filtering happens on your device; allowed queries use encrypted DNS-over-HTTPS. Download: <a href="https://github.com/hardmen9328/muteradar-releases/releases/latest">latest release</a>. Privacy: <a href="privacy.html">privacy policy</a>.</p>
-  <h2>Polski</h2>
-  <p>MuteRadar to lokalny filtr DNS dla Androida. Blokuje domeny reklamowe i śledzące we wszystkich aplikacjach na telefonie — bez analityki, bez reklam w aplikacji i bez sprzedaży danych. Filtrowanie odbywa się na urządzeniu, a dozwolone zapytania korzystają z szyfrowanego DNS-over-HTTPS. Pobieranie: <a href="https://github.com/hardmen9328/muteradar-releases/releases/latest">najnowsza wersja</a>. Prywatność: <a href="privacy.html">polityka prywatności</a>.</p>
-</section>
-
-<footer>MuteRadar · Тиша під контролем · <a href="https://github.com/hardmen9328/muteradar-releases">GitHub</a></footer>
-</main>
+  <footer>
+    <nav><a href="privacy.html" data-i18n="privacy">Приватність</a></nav>
+    <p>© MuteRadar</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var T = {
+    uk:{title:"MuteRadar — тиша під контролем",eyebrow:"Для Android",slogan:"Тиша під контролем",
+      lead:"Блокує <strong>більшість реклами й трекерів у застосунках</strong> — прямо на вашому телефоні, без зайвого шуму.",
+      soon:"Скоро",ctaNote:"Перша версія готується · без акаунта",req:"Android 8.0+ · версія 0.4.5",
+      imgAlt:"MuteRadar на екрані телефона: сяюча куля-щит і кільця радара",
+      whyH:"Спокійний телефон. І все.",whyP:"Жодних налаштувань на пів дня: увімкнули — і більшість реклами й трекерів блокується в іграх, застосунках і на сайтах.",
+      b1H:"Працює на телефоні",b1P:"Фільтрація відбувається локально, на самому пристрої. Ваш трафік не мандрує чужими серверами.",
+      b2H:"Без стеження",b2P:"У MuteRadar немає аналітики й трекерів, а дані не продаються. Журнали лишаються на телефоні.",
+      b3H:"Ви керуєте",b3P:"Свої правила й винятки, журнал блокувань і статистика — усе під рукою, нічого зайвого.",
+      profH:"Три рівні тиші",profP:"Оберіть, наскільки суворо фільтрувати. Змінити можна будь-коли.",
+      p1H:"Стандартний",p1P:"Найвідоміша реклама й трекери. Найменше ризику, що щось зламається.",
+      p2H:"Розширений",p2P:"Великий каталог понад 92 тисячі доменів. Баланс тиші й сумісності на щодень.",
+      p3H:"Агресивний",p3P:"Максимум: банери згоди, A/B-тести, чати підтримки. Може ламати деякі сайти — для тих, хто хоче повної тиші.",
+      privacyLine:"Ваші дані — ваші: <span class=\"amber\">без аналітики й продажу даних</span>, журнали лишаються на телефоні.",
+      finalH:"Готові до тиші?",finalP:"Перша версія MuteRadar вже готується — блокуватиме більшість реклами й трекерів у ваших застосунках.",privacy:"Приватність"},
+    en:{title:"MuteRadar — silence under control",eyebrow:"For Android",slogan:"Silence under control",
+      lead:"Blocks <strong>most ads and trackers across your apps</strong> — right on your phone, with no extra noise.",
+      soon:"Coming soon",ctaNote:"The first version is on its way · no account",req:"Android 8.0+ · version 0.4.5",
+      imgAlt:"MuteRadar on a phone screen: a glowing orb shield and radar rings",
+      whyH:"A calmer phone. That’s it.",whyP:"No half-day setup: turn it on, and most ads and trackers are blocked in your games, apps and websites.",
+      b1H:"Works on your phone",b1P:"Filtering happens locally, on the device itself. Your traffic doesn’t wander through someone else’s servers.",
+      b2H:"No tracking",b2P:"MuteRadar has no analytics or trackers, and your data is never sold. Logs stay on your phone.",
+      b3H:"You’re in control",b3P:"Your own rules and exceptions, a block log and stats — everything at hand, nothing extra.",
+      profH:"Three levels of silence",profP:"Choose how strict the filtering should be. Change it anytime.",
+      p1H:"Standard",p1P:"The best-known ads and trackers. The lowest risk of breaking anything.",
+      p2H:"Expanded",p2P:"A large catalogue of over 92,000 domains. Everyday balance of silence and compatibility.",
+      p3H:"Aggressive",p3P:"The maximum: consent banners, A/B tests, support chats. May break some sites — for those who want complete silence.",
+      privacyLine:"Your data stays yours: <span class=\"amber\">no analytics, nothing sold</span>, logs stay on your phone.",
+      finalH:"Ready for silence?",finalP:"The first version of MuteRadar is on its way — it will block most ads and trackers in your apps.",privacy:"Privacy"},
+    pl:{title:"MuteRadar — cisza pod kontrolą",eyebrow:"Na Androida",slogan:"Cisza pod kontrolą",
+      lead:"Blokuje <strong>większość reklam i trackerów w aplikacjach</strong> — prosto na Twoim telefonie, bez zbędnego szumu.",
+      soon:"Wkrótce",ctaNote:"Pierwsza wersja jest w przygotowaniu · bez konta",req:"Android 8.0+ · wersja 0.4.5",
+      imgAlt:"MuteRadar na ekranie telefonu: świecąca kula-tarcza i pierścienie radaru",
+      whyH:"Spokojniejszy telefon. I tyle.",whyP:"Bez półdniowej konfiguracji: włączasz — i większość reklam i trackerów jest blokowana w grach, aplikacjach i na stronach.",
+      b1H:"Działa na telefonie",b1P:"Filtrowanie odbywa się lokalnie, na samym urządzeniu. Twój ruch nie wędruje po cudzych serwerach.",
+      b2H:"Bez śledzenia",b2P:"MuteRadar nie ma analityki ani trackerów, a dane nie są sprzedawane. Dzienniki zostają na telefonie.",
+      b3H:"Ty decydujesz",b3P:"Własne reguły i wyjątki, dziennik blokad i statystyki — wszystko pod ręką, nic zbędnego.",
+      profH:"Trzy poziomy ciszy",profP:"Wybierz, jak surowo filtrować. Możesz zmienić w każdej chwili.",
+      p1H:"Standardowy",p1P:"Najbardziej znane reklamy i trackery. Najmniejsze ryzyko, że coś się zepsuje.",
+      p2H:"Rozszerzony",p2P:"Duży katalog ponad 92 tysięcy domen. Codzienny balans ciszy i zgodności.",
+      p3H:"Agresywny",p3P:"Maksimum: banery zgody, testy A/B, czaty wsparcia. Może psuć niektóre strony — dla tych, którzy chcą pełnej ciszy.",
+      privacyLine:"Twoje dane zostają Twoje: <span class=\"amber\">bez analityki i sprzedaży danych</span>, dzienniki zostają na telefonie.",
+      finalH:"Gotowy na ciszę?",finalP:"Pierwsza wersja MuteRadar jest w przygotowaniu — zablokuje większość reklam i trackerów w Twoich aplikacjach.",privacy:"Prywatność"}
+  };
+  function apply(lang){
+    if(!T[lang]) lang="uk";
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = T[lang][el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = T[lang][el.getAttribute("data-i18n-html")]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ el.alt = T[lang][el.getAttribute("data-i18n-alt")]; });
+    document.querySelectorAll(".langs button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true" : "false");
+    });
+    try{ localStorage.setItem("muteradar-lang", lang); }catch(e){}
+  }
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){ apply(b.getAttribute("data-lang")); });
+  });
+  var saved = null;
+  try{ saved = localStorage.getItem("muteradar-lang"); }catch(e){}
+  if(saved && saved!=="uk") apply(saved);
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io) io.observe(el); else el.classList.add("in");
+  });
+})();
+</script>
 </body>
 </html>

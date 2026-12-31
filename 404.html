@@ -4,13 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuteRadar — сторінку не знайдено</title>
+<meta name="theme-color" content="#050b16">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#07111f;color:#e6f2f2;text-align:center;padding:80px 20px}a{color:#2dd4bf}.orb{font-size:64px}</style>
+<style>
+:root{--bg:#050b16;--ink:#eef4f8;--muted:#b3c6d6;--amber:#f5a623;--amber-soft:#ffc65c;--line:rgba(255,255,255,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(820px 500px at 50% -8%, rgba(45,212,191,.12), transparent 62%),
+    var(--bg);
+  color:var(--ink);line-height:1.6;min-height:100vh;
+  display:grid;place-items:center;text-align:center;padding:32px 24px;
+  -webkit-font-smoothing:antialiased;
+}
+.code{font-size:clamp(4rem,14vw,7rem);font-weight:800;letter-spacing:-.03em;line-height:1;
+  background:linear-gradient(160deg,var(--amber-soft),var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:1.5rem;font-weight:700;margin:18px 0 8px}
+p{color:var(--muted)}
+.btn{
+  display:inline-block;margin-top:30px;text-decoration:none;font-weight:700;color:#1a1205;
+  background:linear-gradient(160deg,var(--amber-soft),var(--amber));
+  padding:14px 34px;border-radius:999px;box-shadow:0 10px 30px rgba(245,166,35,.3);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn:focus-visible{outline:3px solid #2dd4bf;outline-offset:3px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(245,166,35,.4)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
 </head>
 <body>
-<div class="orb">🛡️</div>
+<main>
+<div class="code">404</div>
 <h1>Тут тихо. Занадто тихо.</h1>
-<p>Сторінку не знайдено (404).</p>
-<p><a href="index.html">Повернутися на головну MuteRadar</a></p>
+<p>Такої сторінки немає.</p>
+<a class="btn" href="index.html">На головну MuteRadar</a>
+</main>
 </body>
 </html>
