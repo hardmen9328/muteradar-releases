@@ -3,14 +3,14 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 13,
+  "versionCode": 14,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 832501,
-  "sha256": "93ca30e397ad2e53d4a3ec88ed9e74d766a7720976398df6a0562bdcfeccda38",
+  "apk_size_bytes": 836597,
+  "sha256": "7e0d6e879e4a0866712a691031d5d3d59f4f100a317e91a8805180d54795ce2f",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Тестова збірка MuteRadar 0.4.5.",
-  "notes_en": "MuteRadar 0.4.5 test build.",
-  "notes_pl": "Wersja testowa MuteRadar 0.4.5."
+  "notes_uk": "Написи по-людськи, тест оновлення.",
+  "notes_en": "Human wording, update test.",
+  "notes_pl": "Ludzki język, test aktualizacji."
 }
