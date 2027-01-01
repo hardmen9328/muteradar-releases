@@ -3,15 +3,15 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 23,
+  "versionCode": 24,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 1033205,
-  "sha256": "6a937a1a4241ee1af2d07684078b935ae2684a2056849b7f77f7b462215ff869",
+  "apk_size_bytes": 1037301,
+  "sha256": "6ceb25382adf34b325a47141e8e9eee53a69122787662f767a282aa1a91120d6",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Стабільніше DNS-блокування, відновлення мережі та запуск після перезавантаження. Додатковий тестовий фільтр imo.",
-  "notes_en": "Improved DNS filtering, network recovery and startup after reboot. Optional experimental imo filter.",
-  "notes_pl": "Stabilniejsze filtrowanie DNS, odzyskiwanie połączenia i uruchamianie po restarcie. Opcjonalny eksperymentalny filtr imo.",
-  "notes_ru": "Улучшены DNS-фильтрация, восстановление сети и запуск после перезагрузки. Дополнительный экспериментальный фильтр imo."
+  "notes_uk": "Поліпшено стабільність DNS: повільні повторні запити більше не затримують незалежні запити.",
+  "notes_en": "Improved DNS reliability: slow duplicate requests no longer occupy workers needed by unrelated lookups.",
+  "notes_pl": "Poprawiono stabilność DNS: powolne powtarzające się zapytania nie blokują niezależnych zapytań.",
+  "notes_ru": "Повышена стабильность DNS: медленные повторные запросы больше не задерживают независимые запросы."
 }
