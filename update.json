@@ -3,14 +3,14 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 16,
+  "versionCode": 17,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 844789,
-  "sha256": "92c8f1cb3abaffb45f7f0f159f4b7da8078173db96b56bc5ec4a9c2bea10be52",
+  "apk_size_bytes": 848885,
+  "sha256": "9707ac4d892acc1ee432450d0eaabfc35af81ae288800ae1e27579481601fd0f",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Додано номер тестової збірки в налаштуваннях і повідомленні про оновлення. Виправлено повторне натискання банера під час завантаження.",
-  "notes_en": "Added the test build number to settings and the update message. Fixed repeated taps on the banner during download.",
-  "notes_pl": "Dodano numer kompilacji testowej w ustawieniach i komunikacie o aktualizacji. Poprawiono ponowne naciskanie banera podczas pobierania."
+  "notes_uk": "Додано фонову перевірку нових версій і системне сповіщення. Натискання відкриває оновлення в застосунку.",
+  "notes_en": "Added background update checks and a system notification. Tapping the notification opens updates in the app.",
+  "notes_pl": "Dodano sprawdzanie aktualizacji w tle i powiadomienie systemowe. Dotknięcie otwiera aktualizacje w aplikacji."
 }
