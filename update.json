@@ -3,14 +3,14 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 15,
+  "versionCode": 16,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
   "apk_size_bytes": 844789,
-  "sha256": "e26657c7db1b5712e4f877d67641e9c0dc8ae6004723e48ca1f51d58dec7a51c",
+  "sha256": "92c8f1cb3abaffb45f7f0f159f4b7da8078173db96b56bc5ec4a9c2bea10be52",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Оновлення тепер завантажується прямо в застосунку. Додано пункт «Сайт MuteRadar».",
-  "notes_en": "Updates now download inside the app. Added a MuteRadar website link.",
-  "notes_pl": "Aktualizacja pobiera się teraz w aplikacji. Dodano link do strony MuteRadar."
+  "notes_uk": "Додано номер тестової збірки в налаштуваннях і повідомленні про оновлення. Виправлено повторне натискання банера під час завантаження.",
+  "notes_en": "Added the test build number to settings and the update message. Fixed repeated taps on the banner during download.",
+  "notes_pl": "Dodano numer kompilacji testowej w ustawieniach i komunikacie o aktualizacji. Poprawiono ponowne naciskanie banera podczas pobierania."
 }
