@@ -3,15 +3,15 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 24,
+  "versionCode": 25,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 1037301,
-  "sha256": "6ceb25382adf34b325a47141e8e9eee53a69122787662f767a282aa1a91120d6",
+  "apk_size_bytes": 1065973,
+  "sha256": "85f77043cbcdb5784e3a4484a0f2e2204e2309b0a5bcaf20ef4d9184f163b368",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Поліпшено стабільність DNS: повільні повторні запити більше не затримують незалежні запити.",
-  "notes_en": "Improved DNS reliability: slow duplicate requests no longer occupy workers needed by unrelated lookups.",
-  "notes_pl": "Poprawiono stabilność DNS: powolne powtarzające się zapytania nie blokują niezależnych zapytań.",
-  "notes_ru": "Повышена стабильность DNS: медленные повторные запросы больше не задерживают независимые запросы."
+  "notes_uk": "Надійніше оновлення застосунку та стабільніша обробка DNS при перемиканні мережі.",
+  "notes_en": "More reliable app updates and DNS handling when switching networks.",
+  "notes_pl": "Większa niezawodność aktualizacji aplikacji i obsługi DNS przy zmianie sieci.",
+  "notes_ru": "Повышена надёжность обновлений приложения и обработки DNS при переключении сети."
 }
