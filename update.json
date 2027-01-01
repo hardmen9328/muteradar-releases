@@ -3,15 +3,15 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 22,
+  "versionCode": 23,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 1029109,
-  "sha256": "c0abc81bd15c5393befe993675bee5655457eae3c6aa790e1b56a3f2b5a08b7f",
+  "apk_size_bytes": 1033205,
+  "sha256": "6a937a1a4241ee1af2d07684078b935ae2684a2056849b7f77f7b462215ff869",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Додано вісім мов. Тепер 12 мов, автоматичний і ручний вибір.",
-  "notes_en": "Eight new languages. Now 12 languages with automatic and manual selection.",
-  "notes_pl": "Osiem nowych języków. Teraz 12 języków z automatycznym i ręcznym wyborem.",
-  "notes_ru": "Восемь новых языков. Теперь 12 языков с автоматическим и ручным выбором."
+  "notes_uk": "Стабільніше DNS-блокування, відновлення мережі та запуск після перезавантаження. Додатковий тестовий фільтр imo.",
+  "notes_en": "Improved DNS filtering, network recovery and startup after reboot. Optional experimental imo filter.",
+  "notes_pl": "Stabilniejsze filtrowanie DNS, odzyskiwanie połączenia i uruchamianie po restarcie. Opcjonalny eksperymentalny filtr imo.",
+  "notes_ru": "Улучшены DNS-фильтрация, восстановление сети и запуск после перезагрузки. Дополнительный экспериментальный фильтр imo."
 }
