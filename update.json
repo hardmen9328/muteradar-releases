@@ -3,15 +3,15 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 21,
+  "versionCode": 22,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
-  "apk_size_bytes": 885749,
-  "sha256": "0fe5f992251fbcd813dafe60e176a3daaa2039b7e496e5b27e283d2cb95b163f",
+  "apk_size_bytes": 1029109,
+  "sha256": "c0abc81bd15c5393befe993675bee5655457eae3c6aa790e1b56a3f2b5a08b7f",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
   "released_at": "2027-01-01",
-  "notes_uk": "Російська локалізація, автоматичний вибір підтримуваної мови телефону, діагностика фонових перевірок і сповіщень.",
-  "notes_en": "Russian localization, automatic selection of supported phone languages, and background update diagnostics.",
-  "notes_pl": "Rosyjska wersja językowa, automatyczny wybór obsługiwanego języka telefonu i diagnostyka aktualizacji w tle.",
-  "notes_ru": "Русский язык, автоматический выбор поддерживаемого языка телефона и диагностика фоновых проверок обновлений."
+  "notes_uk": "Додано вісім мов. Тепер 12 мов, автоматичний і ручний вибір.",
+  "notes_en": "Eight new languages. Now 12 languages with automatic and manual selection.",
+  "notes_pl": "Osiem nowych języków. Teraz 12 języków z automatycznym i ręcznym wyborem.",
+  "notes_ru": "Восемь новых языков. Теперь 12 языков с автоматическим и ручным выбором."
 }
