@@ -3,15 +3,15 @@
   "channel": "stable",
   "app": "org.memind.muteradar",
   "version": "0.4.5",
-  "versionCode": 26,
+  "versionCode": 25,
   "min_android_api": 26,
   "apk_url": "https://github.com/hardmen9328/muteradar-releases/releases/download/v0.4.5/MuteRadar-0.4.5.apk",
   "apk_size_bytes": 1065973,
-  "sha256": "a9cf722a3c59c715fc7271a98877c08baba3c73be463f631846196fcc674b748",
+  "sha256": "85f77043cbcdb5784e3a4484a0f2e2204e2309b0a5bcaf20ef4d9184f163b368",
   "signer_sha256": "4109657dbdeca5b5534541a572cd6f4e985c31137cd8e04e5aac982bac06b6a6",
-  "released_at": "2027-01-02",
-  "notes_uk": "Точніше блокування рекламних доменів Viber і MSN, актуальніші DNS-відповіді, правильна послідовність подій у журналі та докладніша діагностика оновлень.",
-  "notes_en": "More precise Viber and MSN ad-domain filtering, fresher DNS cache responses, correctly ordered connection events, and clearer update diagnostics.",
-  "notes_pl": "Dokładniejsze filtrowanie domen reklamowych Viber i MSN, aktualniejsze odpowiedzi z pamięci DNS, poprawna kolejność zdarzeń połączenia i czytelniejsza diagnostyka aktualizacji.",
-  "notes_ru": "Более точная фильтрация рекламных доменов Viber и MSN, более актуальные ответы из кеша DNS, правильный порядок событий соединения и более подробная диагностика обновлений."
+  "released_at": "2027-01-01",
+  "notes_uk": "Надійніше оновлення застосунку та стабільніша обробка DNS при перемиканні мережі.",
+  "notes_en": "More reliable app updates and DNS handling when switching networks.",
+  "notes_pl": "Większa niezawodność aktualizacji aplikacji i obsługi DNS przy zmianie sieci.",
+  "notes_ru": "Повышена надёжность обновлений приложения и обработки DNS при переключении сети."
 }
